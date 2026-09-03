@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Signature palette: paper + ink + highlighter — grounded in the
+     physical act of highlighting notes while studying, not a stock
+     gradient duo. */
+  --color-paper: #F7F8FA;
+  --color-paper-dim: #ECEEF2;
+  --color-ink: #151A2D;
+  --color-ink-soft: #4A5170;
+  --color-highlighter: #D6F24C;
+  --color-highlighter-dim: #EAF7A8;
+  --color-indigo: #5B6EF5;
+  --color-indigo-deep: #3F4FD1;
+
+  --color-charcoal: #0E1016;
+  --color-charcoal-raised: #171A24;
+  --color-fog: #C9CDDB;
+
+  /* Semantic status colors — one small, deliberate set reused everywhere
+     a status/outcome needs color (processing states, banners, badges),
+     instead of ad hoc red-500/green-600 utility classes scattered per
+     component. Chosen to sit comfortably next to the indigo/highlighter
+     accent pair rather than compete with it. */
+  --color-success: #2FA36B;
+  --color-success-soft: #E6F5EC;
+  --color-warning: #C6821B;
+  --color-warning-soft: #FBF0DC;
+  --color-error: #D64545;
+  --color-error-soft: #FBE7E7;
+  --color-info: #3F7FE0;
+  --color-info-soft: #E8F0FD;
+
+  /* Sprint 8-6.5 — semantic identity palette. These are DESIGN
+     associations (a way to give recurring product concepts a
+     consistent, recognizable color across the app), not scientific
+     claims shown to users. Six colors, each with one job:
+       focus     (blue/indigo)  → primary actions, navigation, core brand
+       calm      (green)        → success, completion, positive progress
+       attention (yellow)       → reminders, important-but-not-urgent info
+       energy    (orange)       → quick/energetic actions, in-progress work
+       danger    (red)          → errors, destructive actions, wrong answers
+       creative  (pink)         → AI-powered and generative study features
+     `focus`, `calm`, and `danger` intentionally reuse the existing
+     indigo/success/error tokens above rather than duplicating them —
+     this system extends Sprint 8-6's palette, it doesn't replace it. */
+  --color-focus: var(--color-indigo);
+  --color-focus-soft: #EBEEFE;
+  --color-calm: var(--color-success);
+  --color-calm-soft: var(--color-success-soft);
+  --color-attention: #B08418;
+  --color-attention-soft: #FBF2D9;
+  --color-energy: #D9711F;
+  --color-energy-soft: #FCE9DA;
+  --color-danger: var(--color-error);
+  --color-danger-soft: var(--color-error-soft);
+  --color-creative: #C64593;
+  --color-creative-soft: #FBE7F2;
+
+  /* Subject accent swatches (see features/subjects/subject-options.js) —
+     surfaced here too so any component can reference the same named
+     values instead of re-declaring hex literals. */
+  --color-subject-indigo: #5B6EF5;
+  --color-subject-coral: #F26D6D;
+  --color-subject-amber: #F2B84C;
+  --color-subject-teal: #4CC2B0;
+  --color-subject-violet: #9B6EF2;
+  --color-subject-rose: #F26DAE;
+  --color-subject-lime: #A8D62B;
+  --color-subject-slate: #6B7280;
+
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius-panel: 1.1rem;
+}
+
+@layer base {
+  * {
+    @apply border-fog/40;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+  .dark body {
+    @apply bg-charcoal text-paper;
+  }
+  ::selection {
+    background-color: var(--color-highlighter);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-indigo);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Syntax highlighting skin for rehype-highlight's hljs-* classes,
+   matching the app's own palette rather than an imported highlight.js
+   theme. Code blocks (see CodeBlock component) always render on a dark
+   background regardless of light/dark app theme, so these are absolute
+   colors, not theme-conditional ones. */
+.hljs {
+  color: var(--color-paper);
+  background: transparent;
+}
+.hljs-comment,
+.hljs-quote {
+  color: var(--color-fog);
+  font-style: italic;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal,
+.hljs-type {
+  color: #9FB4FF;
+}
+.hljs-string,
+.hljs-attr,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+  color: var(--color-highlighter);
+}
+.hljs-number,
+.hljs-variable,
+.hljs-template-variable {
+  color: #F2B84C;
+}
+.hljs-title,
+.hljs-function_,
+.hljs-section {
+  color: #6FD9C7;
+}
+.hljs-deletion {
+  color: #F26D6D;
+}
